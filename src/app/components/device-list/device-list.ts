@@ -64,10 +64,10 @@ deleteDevice(id: string | undefined): void {
   if (id) {
     this.deviceService.delete(id).subscribe(() => {
 
-      // 1) Filtrar la lista para eliminar el dispositivo borrado
+      
       this.devices = this.devices.filter(device => device.id !== id);
 
-      // 2) Si justo ese era el que estaba siendo editado, cerrar el panel
+    
       if (this.selectedDevice?.id === id) {
         this.selectedDevice = undefined;
       }
